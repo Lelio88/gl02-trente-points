@@ -39,11 +39,11 @@
       ],
       qcm: [
         { q: 'Quel est l\'effet de `git pull` sur le dépôt distant ?', c: ['Il y envoie les commits locaux', 'Aucun', 'Il y crée une branche', 'Il le verrouille'], a: 1, why: 'C\'est un fetch suivi d\'un merge **local**. Seul push écrit sur le distant.' },
-        { q: '`svn status` affiche `? password.txt`. Au prochain commit…', c: ['le fichier est ajouté', 'le fichier est supprimé', 'le fichier est ignoré, il n\'est pas suivi', 'le commit échoue'], a: 2, why: '`?` veut dire « inconnu du système ». Il faudrait `svn add` pour le suivre.' },
+        { q: '`svn status` affiche `? password.txt`. Au prochain commit…', c: ['le fichier est ajouté automatiquement au dépôt', 'le fichier est supprimé de la copie de travail', 'le fichier est ignoré, il n\'est pas suivi', 'le commit échoue tant que le fichier est présent'], a: 2, why: '`?` veut dire « inconnu du système ». Il faudrait `svn add` pour le suivre.' },
         { q: 'Avec git, un `commit` sans `push`…', c: ['est visible par toute l\'équipe', 'n\'existe que sur ta machine', 'est perdu à la fermeture', 'crée un conflit'], a: 1, why: 'C\'est la grande différence avec SVN, où commit envoie au serveur.' },
-        { q: 'À quoi sert un tag ?', c: ['À travailler en parallèle', 'À nommer une version stable livrée', 'À supprimer une branche', 'À résoudre un conflit'], a: 1, why: 'On ne développe pas dans un tag, sauf cas exceptionnel (faille critique).' },
-        { q: 'Deux personnes modifient la même ligne. Au moment du merge…', c: ['git garde la plus récente', 'git garde les deux', 'git signale un conflit à résoudre à la main', 'git annule tout'], a: 2, why: 'Git ne connaît pas le sens du code : il demande de choisir.' },
-        { q: 'Tu as committé un fichier par erreur et tu veux le garder sur ton disque sans le suivre :', c: ['`git rm -f`', '`git rm --cached`', '`git clone`', '`git merge`'], a: 1, why: '`--cached` ne retire que du suivi. `-f` supprime aussi le fichier.' },
+        { q: 'À quoi sert un tag ?', c: ['À travailler à plusieurs en parallèle', 'À nommer une version stable livrée', 'À supprimer une branche déjà fusionnée', 'À résoudre un conflit sans toucher au code'], a: 1, why: 'On ne développe pas dans un tag, sauf cas exceptionnel (faille critique).' },
+        { q: 'Deux personnes modifient la même ligne. Au moment du merge…', c: ['git garde la version la plus récente des deux', 'git garde les deux lignes, l\'une sous l\'autre', 'git signale un conflit à résoudre à la main', 'git annule les deux commits et prévient les auteurs'], a: 2, why: 'Git ne connaît pas le sens du code : il demande de choisir.' },
+        { q: 'Tu as committé un fichier par erreur et tu veux le garder sur ton disque sans le suivre :', c: ['`git rm -f fichier`', '`git rm --cached fichier`', '`git checkout -- fichier`', '`git reset --hard`'], a: 1, why: '`--cached` ne retire que du suivi. `-f` supprime aussi le fichier.' },
       ],
     },
     {
@@ -63,8 +63,8 @@
       qcm: [
         { q: '`module.exports = a; module.exports = b;` Que rend `require` ?', c: ['a', 'b', '{ a, b }', 'undefined'], a: 1, why: 'La seconde affectation remplace la première. Pour exporter les deux : `{ a, b }`.' },
         { q: 'Une variable déclarée en haut d\'un module et non exportée est…', c: ['globale', 'visible avec `module.nom`', 'privée au module', 'une erreur'], a: 2, why: 'C\'est l\'encapsulation offerte par CommonJS.' },
-        { q: 'À quoi sert `package.json` ?', c: ['À stocker les données', 'À décrire le projet et ses dépendances', 'À compiler', 'À lancer git'], a: 1, why: 'Nom, version, licence, scripts (`npm test`) et dépendances avec leurs versions.' },
-        { q: '`require("colors")` sans `./` désigne…', c: ['un fichier du dossier', 'un module installé avec npm (ou intégré à Node)', 'une variable globale', 'un fichier CSS'], a: 1, why: 'Le chemin `./` ou `../` signale un module interne au projet.' },
+        { q: 'À quoi sert `package.json` ?', c: ['À stocker les données lues par le programme', 'À décrire le projet et ses dépendances', 'À compiler le code avant de l\'exécuter', 'À dire à git quels fichiers il doit ignorer'], a: 1, why: 'Nom, version, licence, scripts (`npm test`) et dépendances avec leurs versions.' },
+        { q: '`require("colors")` sans `./` désigne…', c: ['un fichier colors.js du dossier courant', 'un module installé avec npm (ou intégré à Node)', 'une variable globale déclarée dans un autre fichier', 'un fichier chargé depuis le dépôt git du projet'], a: 1, why: 'Le chemin `./` ou `../` signale un module interne au projet.' },
       ],
     },
     {
@@ -98,7 +98,7 @@
         { q: 'Laquelle est impure ?', c: ['`x => x * 2`', '`tab => tab.slice(1)`', '`tab => tab.push(3)`', '`(a, b) => a.concat(b)`'], a: 2, why: '`push` modifie le tableau reçu : effet de bord.' },
         { q: 'Combien d\'éléments rend `[1, 2, 3].map(x => x > 2)` ?', c: ['1', '3', '0', '2'], a: 1, why: 'map garde toujours la taille : `[false, false, true]`. Pour garder le 3, il fallait filter.' },
         { q: 'Que rend `forEach` ?', c: ['le tableau', 'un nouveau tableau', 'undefined', 'le nombre d\'éléments'], a: 2, why: 'Écrire `const r = tab.forEach(…)` est une erreur classique.' },
-        { q: 'Pourquoi une fonction pure est-elle facile à tester ?', c: ['Elle est courte', 'Le résultat ne dépend que des arguments : rien à préparer autour', 'Elle ne plante jamais', 'Jasmine l\'exige'], a: 1, why: 'Pas d\'horloge à truquer, pas de fichier à créer, pas d\'ordre entre les tests.' },
+        { q: 'Pourquoi une fonction pure est-elle facile à tester ?', c: ['Elle est toujours plus courte que les autres fonctions', 'Son résultat ne dépend que de ses arguments', 'Elle ne peut pas lever d\'erreur, quels que soient ses arguments', 'Jasmine sait la trouver et l\'appeler sans qu\'on la nomme'], a: 1, why: 'Pas d\'horloge à truquer, pas de fichier à créer, pas d\'ordre entre les tests.' },
       ],
     },
     {
@@ -117,9 +117,9 @@
       ],
       qcm: [
         { q: 'L\'inversion de contrôle, c\'est…', c: ['le client dirige le projet', 'le framework appelle ton code', 'ton code appelle la bibliothèque', 'un retour arrière dans git'], a: 1, why: 'Avec Jasmine, tu écris des `it()`, et c\'est Jasmine qui décide quand les exécuter.' },
-        { q: 'Que garantit IEEE 754 ?', c: ['Des calculs exacts', 'La même approximation sur toutes les machines', 'Des nombres sans limite', 'Des calculs plus rapides'], a: 1, why: 'Déterminisme plutôt que perfection.' },
-        { q: '« Not invented here » désigne…', c: ['une licence', 'le refus de réutiliser ce qui vient d\'ailleurs', 'un module introuvable', 'une norme américaine'], a: 1, why: 'On perd du temps à réécrire ce qui existe et qui a été testé par d\'autres.' },
-        { q: 'Quel est le risque principal d\'une dépendance ?', c: ['Elle rend le code illisible', 'Tu dépends de sa maintenance et de sa licence', 'Elle ralentit git', 'Aucun, si elle est gratuite'], a: 1, why: 'Si elle est abandonnée ou change de licence, ton projet en subit les conséquences.' },
+        { q: 'Que garantit IEEE 754 ?', c: ['Des calculs exacts sur tous les nombres décimaux', 'La même approximation sur toutes les machines', 'Des nombres sans limite de taille ni de précision', 'Des calculs plus rapides que sur les entiers'], a: 1, why: 'Déterminisme plutôt que perfection.' },
+        { q: '« Not invented here » désigne…', c: ['une licence qui interdit l\'usage hors de l\'entreprise', 'le refus de réutiliser ce qui vient d\'ailleurs', 'une erreur de npm quand un module reste introuvable', 'une norme américaine sur l\'origine des logiciels'], a: 1, why: 'On perd du temps à réécrire ce qui existe et qui a été testé par d\'autres.' },
+        { q: 'Quel est le risque principal d\'une dépendance ?', c: ['Elle rend forcément le code plus difficile à lire', 'Tu dépends de sa maintenance et de sa licence', 'Elle ralentit chaque commande git du projet', 'Il n\'y en a pas, tant qu\'elle est gratuite et connue'], a: 1, why: 'Si elle est abandonnée ou change de licence, ton projet en subit les conséquences.' },
       ],
     },
   ]);

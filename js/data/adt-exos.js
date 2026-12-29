@@ -42,7 +42,7 @@
     {
       id: 'pile', title: 'Une pile', src: 'Entraînement', level: 1,
       sort: 'Pile', refs: ['Integer', 'Boolean'], constants: ['Vide'],
-      desc: 'Une pile d\'éléments E : dernier entré, premier sorti. Sommet et Depiler sur une pile vide lèvent l\'erreur PileVide.',
+      desc: 'Une pile d\'éléments E : dernier entré, premier sorti. Sommet et Depiler sur une pile vide lèvent l\'erreur PileVide, qui s\'écrit `!PileVide` à droite du signe =.',
       ops: [{ op: 'Vide', sig: '-> Pile', given: true }, { op: 'Empiler', sig: 'Pile x E -> Pile' }, { op: 'Depiler', sig: 'Pile -> Pile' }, { op: 'Sommet', sig: 'Pile -> E' }, { op: 'EstVide', sig: 'Pile -> Boolean' }],
       cover: { ops: ['Depiler', 'Sommet', 'EstVide'], ctors: ['Vide', 'Empiler'] },
       starter: 'EstVide(Vide) = ',

@@ -31,8 +31,8 @@
       qcm: [
         { q: 'Ton logiciel fermé utilise une bibliothèque LGPL non modifiée, liée à l\'exécution. Tu peux…', c: ['ne rien vendre', 'vendre, sans ouvrir ton code', 'vendre, en ouvrant tout ton code', 'vendre, seulement avec l\'accord des auteurs'], a: 1, why: 'C\'est l\'exception de lien de la LGPL. Avec la GPL, tout le code devrait passer sous GPL.' },
         { q: 'Tu as ajouté deux traitements à la bibliothèque LGPL. Ces ajouts…', c: ['t\'appartiennent, tu peux les garder secrets', 'doivent être publiés sous LGPL', 'passent sous licence MIT', 'sont interdits'], a: 1, why: 'Une modification de la bibliothèque est une œuvre dérivée : elle garde la licence.' },
-        { q: 'Que demande la licence MIT ?', c: ['De publier son code', 'De conserver le copyright et la licence', 'De payer les auteurs', 'De prévenir les auteurs'], a: 1, why: 'C\'est la seule obligation. L\'autre affirmation est l\'absence de garantie.' },
-        { q: 'Pourquoi l\'AGPL a-t-elle été créée ?', c: ['Pour les bibliothèques', 'Pour les logiciels utilisés à distance, sans être distribués', 'Pour le droit français', 'Pour les entreprises'], a: 1, why: 'Avec la GPL, un service web n\'est jamais « distribué », donc ses sources pouvaient rester cachées.' },
+        { q: 'Que demande la licence MIT ?', c: ['De publier le code source de ton produit', 'De conserver le copyright et la licence', 'De reverser une part des revenus aux auteurs', 'De prévenir les auteurs avant chaque publication'], a: 1, why: 'C\'est la seule obligation. L\'autre affirmation est l\'absence de garantie.' },
+        { q: 'Pourquoi l\'AGPL a-t-elle été créée ?', c: ['Pour les bibliothèques liées à un programme propriétaire', 'Pour les logiciels utilisés à distance, sans être distribués', 'Pour adapter la GPL au droit français et au droit européen', 'Pour permettre aux entreprises de garder leurs modifications'], a: 1, why: 'Avec la GPL, un service web n\'est jamais « distribué », donc ses sources pouvaient rester cachées.' },
         { q: 'CeCILL-C est proche de…', c: ['MIT', 'GPL', 'LGPL', 'AGPL'], a: 2, why: 'CeCILL ↔ GPL, CeCILL-B ↔ BSD et MIT, CeCILL-C ↔ LGPL.' },
       ],
     },
@@ -65,10 +65,10 @@
       qcm: [
         { q: 'Quel matcher pour comparer `["Terminus", "Passengers leave"]` ?', c: ['toBe', 'toEqual', 'toBeTruthy', 'toBeCloseTo'], a: 1, why: 'toBe compare les références et échoue. toBeTruthy passerait avec n\'importe quel tableau.' },
         { q: 'Que fait `xit(…)` ?', c: ['Il lance le test deux fois', 'Il met le test en attente', 'Il attend une erreur', 'Il supprime le test'], a: 1, why: 'Le rapport le montre comme « pending ». Dans le sujet A23, il faut le changer en `it`.' },
-        { q: 'Différence entre `beforeAll` et `beforeEach` ?', c: ['Aucune', 'beforeEach s\'exécute avant chaque `it`, beforeAll une seule fois', 'beforeAll est plus rapide', 'beforeEach s\'exécute après'], a: 1, why: 'beforeEach remet tout à neuf : les tests ne s\'influencent pas.' },
-        { q: 'Un test de **non-régression** vérifie que…', c: ['le logiciel est plus rapide', 'ce qui marchait marche encore après un changement', 'le nouveau code est lisible', 'le client est content'], a: 1, why: 'C\'est l\'intérêt principal d\'une suite automatisée, surtout avant un refactoring.' },
+        { q: 'Différence entre `beforeAll` et `beforeEach` ?', c: ['Aucune : ce sont deux noms de la même fonction', 'beforeEach s\'exécute avant chaque `it`, beforeAll une fois', 'beforeAll s\'exécute avant chaque `it`, beforeEach une fois', 'beforeAll prépare les données, beforeEach vérifie les résultats'], a: 1, why: 'beforeEach remet tout à neuf : les tests ne s\'influencent pas.' },
+        { q: 'Un test de **non-régression** vérifie que…', c: ['le logiciel est au moins aussi rapide que la version d\'avant', 'ce qui marchait marche encore après un changement', 'le nouveau code respecte les règles de style de l\'équipe', 'le client accepte le produit livré et signe la recette'], a: 1, why: 'C\'est l\'intérêt principal d\'une suite automatisée, surtout avant un refactoring.' },
         { q: '`mention` change de résultat à 10. Quels tests choisir ?', c: ['5 et 15', '9.99 et 10', '10 seulement', '0 et 20'], a: 1, why: 'Les erreurs (`>` au lieu de `>=`) se cachent à la borne.' },
-        { q: 'Comment tester que `f(-1)` lève une erreur ?', c: ['`expect(f(-1)).toThrow()`', '`expect(() => f(-1)).toThrow()`', '`expect(f).toBe(error)`', '`f(-1).toThrow()`'], a: 1, why: 'Dans `expect(f(-1))`, `f(-1)` s\'exécute avant `expect`, et le test plante.' },
+        { q: 'Comment tester que `f(-1)` lève une erreur ?', c: ['`expect(f(-1)).toThrow()`', '`expect(() => f(-1)).toThrow()`', '`expect(f).toThrow(f(-1), -1)`', '`expect(f(-1)).toBe(new Error())`'], a: 1, why: 'Dans `expect(f(-1))`, `f(-1)` s\'exécute avant `expect`, et le test plante.' },
       ],
     },
     {
@@ -86,10 +86,10 @@
         { t: 'p', s: 'À la fin, un **procès-verbal** : accepté, accepté avec réserves, ou refusé. On passe ensuite au contrat de maintenance.' },
       ],
       qcm: [
-        { q: 'Par rapport à quel document juge-t-on le logiciel à la recette ?', c: ['Le code source', 'Le cahier des charges', 'Le README', 'Le changelog'], a: 1, why: 'C\'est la référence commune au client et au prestataire.' },
+        { q: 'Par rapport à quel document juge-t-on le logiciel à la recette ?', c: ['Le code source de la version livrée', 'Le cahier des charges', 'Le README du dépôt et son changelog', 'Le rapport des tests unitaires'], a: 1, why: 'C\'est la référence commune au client et au prestataire.' },
         { q: 'La recette utilisateur (UAT) est faite par…', c: ['les développeurs', 'le client', 'l\'hébergeur', 'un outil automatique'], a: 1, why: 'La recette usine (OAT) est faite par le prestataire avant la livraison.' },
         { q: '20 exigences évaluées : 14 succès, 4 partiels, 2 échecs. Couverture stricte et large ?', c: ['70 % et 90 %', '80 % et 90 %', '70 % et 80 %', '90 % et 100 %'], a: 0, why: '14/20 = 70 % ; (14+4)/20 = 90 %.' },
-        { q: 'Pourquoi préciser l\'environnement d\'un test de recette ?', c: ['Pour faire plus long', 'Pour pouvoir reproduire le résultat et connaître sa portée', 'Parce que la licence l\'impose', 'Pour choisir le langage'], a: 1, why: 'Un test réussi sous Node 20 ne dit rien de Node 8.' },
+        { q: 'Pourquoi préciser l\'environnement d\'un test de recette ?', c: ['Pour montrer au client que le test a demandé du travail', 'Pour pouvoir reproduire le résultat et connaître sa portée', 'Parce que la licence du logiciel impose de le mentionner', 'Pour choisir ensuite le langage le mieux adapté au projet'], a: 1, why: 'Un test réussi sous Node 20 ne dit rien de Node 8.' },
       ],
     },
     {
@@ -110,9 +110,9 @@
       ],
       qcm: [
         { q: 'Un compte rendu de réunion relève de la documentation…', c: ['utilisateur', 'système', 'de processus', 'de produit'], a: 2, why: 'Elle garde la trace de la gestion du projet et des décisions.' },
-        { q: 'Quel est le meilleur titre de ticket ?', c: ['« Bug !!! »', '« Ajouter un filtre des articles invendus dans l\'écran des ventes »', '« Chris, une idée pour toi »', '« Améliorations diverses »'], a: 1, why: 'On sait quoi, et où. On peut le retrouver et éviter un doublon.' },
-        { q: 'Que trouve-t-on dans un changelog ?', c: ['Les bugs ouverts', 'Les changements entre versions', 'Le code supprimé', 'La licence'], a: 1, why: 'Et parfois les évolutions prévues.' },
-        { q: 'Pourquoi un ticket d\'amélioration doit-il donner une justification ?', c: ['Pour être poli', 'Pour que l\'équipe puisse le prioriser', 'Parce que git l\'exige', 'Pour le reproduire'], a: 1, why: 'Bénéfice et nombre d\'utilisateurs concernés permettent de comparer les demandes.' },
+        { q: 'Quel est le meilleur titre de ticket ?', c: ['« Bug !!! Rien ne marche depuis la mise à jour de ce matin, au secours »', '« Ajouter un filtre des articles invendus dans l\'écran des ventes »', '« Chris, une idée pour toi, on en parle à la prochaine réunion d\'équipe »', '« Améliorations diverses de l\'écran des ventes et de quelques autres »'], a: 1, why: 'On sait quoi, et où. On peut le retrouver et éviter un doublon.' },
+        { q: 'Que trouve-t-on dans un changelog ?', c: ['La liste des bugs encore ouverts', 'Les changements entre versions', 'Tout le code supprimé depuis le début', 'Les noms et adresses des contributeurs'], a: 1, why: 'Et parfois les évolutions prévues.' },
+        { q: 'Pourquoi un ticket d\'amélioration doit-il donner une justification ?', c: ['Pour rester poli avec les développeurs du projet', 'Pour que l\'équipe puisse le prioriser', 'Parce que git refuse un ticket sans justification', 'Pour qu\'un testeur puisse reproduire le problème'], a: 1, why: 'Bénéfice et nombre d\'utilisateurs concernés permettent de comparer les demandes.' },
       ],
     },
     {
@@ -143,11 +143,11 @@
       ],
       qcm: [
         { q: 'La plus grande part de la maintenance consiste à…', c: ['corriger des bugs', 'adapter à un nouveau système', 'ajouter des fonctions', 'écrire la documentation'], a: 2, why: '65 % selon Guimaraes, contre 17 % pour les corrections.' },
-        { q: 'Un refactoring réussi…', c: ['ajoute une fonction', 'ne change pas le comportement', 'supprime les tests', 'change de langage'], a: 1, why: 'On améliore la structure ; les tests prouvent que le comportement est le même.' },
-        { q: 'Que sont les « intérêts » de la dette technique ?', c: ['Le prix de la licence', 'Le surcoût de chaque changement futur', 'Le salaire des développeurs', 'Les bugs corrigés'], a: 1, why: 'Tant qu\'on ne rembourse pas (refactoring), chaque évolution prend plus de temps.' },
-        { q: '`f(nom, rue, cp, ville, pays)` et `g(rue, cp, ville, pays)` partagent quatre champs. C\'est…', c: ['du code mort', 'un data clump : crée un objet Adresse', 'une fonction pure', 'un couplage faible'], a: 1, why: 'Des données qui voyagent toujours ensemble méritent leur propre objet.' },
+        { q: 'Un refactoring réussi…', c: ['ajoute une fonction demandée par le client', 'ne change pas le comportement', 'supprime les tests devenus inutiles', 'réécrit le projet dans un langage plus récent'], a: 1, why: 'On améliore la structure ; les tests prouvent que le comportement est le même.' },
+        { q: 'Que sont les « intérêts » de la dette technique ?', c: ['Le prix des licences et des outils achetés', 'Le surcoût de chaque changement futur', 'Le salaire des développeurs qui ont quitté le projet', 'Le temps passé à écrire des tests avant de livrer'], a: 1, why: 'Tant qu\'on ne rembourse pas (refactoring), chaque évolution prend plus de temps.' },
+        { q: '`f(nom, rue, cp, ville, pays)` et `g(rue, cp, ville, pays)` partagent quatre champs. C\'est…', c: ['du code mort : le quatrième paramètre ne sert à rien', 'un data clump : crée un objet Adresse', 'un couplage faible, c\'est donc le résultat recherché', 'une duplication : fusionne f et g en une seule fonction'], a: 1, why: 'Des données qui voyagent toujours ensemble méritent leur propre objet.' },
         { q: 'On vise…', c: ['couplage fort, cohésion forte', 'couplage faible, cohésion forte', 'couplage faible, cohésion faible', 'couplage fort, cohésion faible'], a: 1, why: 'Des modules indépendants, chacun centré sur un seul sujet.' },
-        { q: 'Un linter…', c: ['exécute les tests', 'analyse le code sans l\'exécuter', 'compile le code', 'mesure la mémoire'], a: 1, why: 'C\'est de l\'analyse statique : erreurs probables et respect des conventions.' },
+        { q: 'Un linter…', c: ['exécute les tests à chaque commit', 'analyse le code sans l\'exécuter', 'compile le code vers une version plus ancienne', 'mesure la mémoire utilisée par le programme'], a: 1, why: 'C\'est de l\'analyse statique : erreurs probables et respect des conventions.' },
       ],
     },
   ]);

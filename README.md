@@ -49,4 +49,6 @@ Les répliques sont doublées. Après avoir modifié l'histoire (`js/data/campag
 node tools/gen-voix.mjs
 ```
 
+Un mot mal prononcé se corrige dans `_lexique` (`tools/voix.json`) : la graphie part à la synthèse, le texte affiché ne change pas.
+
 Pour ajouter un exercice, complète le fichier voulu dans `js/data` : son format est décrit en tête. Un exercice dont le corrigé ne passe pas fait échouer les tests.

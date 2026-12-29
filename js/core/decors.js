@@ -3,6 +3,8 @@
   'use strict';
   const SR = (root.SRASA = root.SRASA || {});
   const svg = (s) => '<svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">' + s + '</svg>';
+  /** Hasard fixe : les flocons ne s'alignent pas, et le dessin reste le même à chaque visite. */
+  const hasard = (i) => Math.round((Math.abs(Math.sin((i + 1) * 12.9898) * 43758.5453) % 1) * 1000) / 1000;
   const rep = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
   const sapin = (x, y, s, c) => `<path d="M${x} ${y}l${22 * s} ${50 * s}h${-12 * s}l${20 * s} ${44 * s}h${-60 * s}l${20 * s} ${-44 * s}h${-12 * s}z" fill="${c}"/>`;
   const cabine = (x, y) => `<g class="cabine"><path d="M${x} ${y - 70}v52" stroke="#1a2734" stroke-width="7"/><circle cx="${x}" cy="${y - 72}" r="10" fill="#1a2734"/><rect x="${x - 78}" y="${y - 20}" width="156" height="104" rx="18" fill="#c0392b"/><rect x="${x - 64}" y="${y - 4}" width="56" height="44" rx="5" fill="#ffe8a8"/><rect x="${x + 8}" y="${y - 4}" width="56" height="44" rx="5" fill="#ffe8a8"/><circle cx="${x - 44}" cy="${y + 26}" r="9" fill="#3a2b26"/><circle cx="${x - 22}" cy="${y + 24}" r="10" fill="#3a2b26"/><circle cx="${x + 28}" cy="${y + 26}" r="9" fill="#3a2b26"/><circle cx="${x + 50}" cy="${y + 28}" r="8" fill="#3a2b26"/><path d="M${x - 78} ${y + 56}h156" stroke="#fff" stroke-width="7" opacity=".8"/></g>`;
@@ -10,7 +12,7 @@
   const D = {
     montagne: () => `<rect width="1200" height="700" fill="#5b7c99"/><rect width="1200" height="330" fill="#47657f"/><path d="M0 460 190 210l110 120 180-250 210 290 130-150 380 330v190H0z" fill="#8aa7bd"/><path d="M480 80l-74 104 44-14 30 34 40-30 48 20zM190 210l-52 68 36-8 26 22 34-14zM820 220l-54 62 40-6 26 20 52-10z" fill="#f4f8fb"/>
       <path d="M0 560l260-90 240 70 300-100 400 120v140H0z" fill="#dce8ef"/>${pylone(150, 260, 330)}${pylone(1060, 330, 290)}<path d="M0 210Q80 250 150 260 Q600 370 1060 330 Q1130 330 1200 350" stroke="#1a2734" stroke-width="5" fill="none"/>${cabine(700, 412)}${rep(9, (i) => sapin([40, 300, 370, 480, 900, 960, 1150, 230, 840][i], 540 + (i % 3) * 22, 1 + (i % 2) * 0.35, i % 2 ? '#2c4a4a' : '#23403f'))}
-      <g class="neige" fill="#fff">${rep(46, (i) => `<circle cx="${(i * 173) % 1200}" cy="${(i * 97) % 700}" r="${2 + (i % 4)}" opacity=".85"/>`)}</g>`,
+      <g class="neige" fill="#fff">${rep(46, (i) => `<circle cx="${hasard(i) * 1200}" cy="${hasard(i + 99) * 700}" r="${2 + (i % 4)}" opacity=".85"/>`)}</g>`,
     tribunal: () => `<rect width="1200" height="700" fill="#5a4032"/>${rep(9, (i) => `<rect x="${i * 140 - 10}" y="40" width="112" height="330" rx="4" fill="#6d4f3e"/><rect x="${i * 140 + 8}" y="60" width="76" height="290" rx="4" fill="#5a4032"/>`)}<rect y="0" width="1200" height="34" fill="#3f2c22"/>
       <g fill="none" stroke="#e8c35a" stroke-width="9" stroke-linecap="round"><path d="M600 80v190M560 270h80"/><path class="fleau" d="M480 120h240M480 120l-34 80h68zM720 120l-34 80h68z"/></g><path d="M300 400h600l40 300H260z" fill="#3f2c22"/><path d="M280 380h640v34H280z" fill="#7d5b46"/><rect x="420" y="450" width="360" height="190" fill="#4c362a"/>
       <g class="maillet"><rect x="760" y="340" width="76" height="34" rx="6" fill="#a9764f"/><path d="M798 370l60 24" stroke="#a9764f" stroke-width="11"/></g><path d="M0 520h230v180H0zM970 520h230v180H970z" fill="#7d5b46"/><path d="M0 500h250v24H0zM950 500h250v24H950z" fill="#8d6a52"/><path d="M340 380v-60h90v60zM352 332h64M352 346h64M352 360h40" fill="#f3efe4" stroke="#b9a888" stroke-width="4"/>`,

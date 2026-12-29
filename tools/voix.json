@@ -1,4 +1,5 @@
 {
+ "_lexique": { "commit": "committe", "require": "ricouaïeur", "reduce": "ridiousse" },
  "ferrand": { "voix": "fr-FR-VivienneMultilingualNeural", "debit": "-3%", "hauteur": "-4Hz", "effet": "highpass=f=90,aecho=0.9:0.5:40|70:0.14|0.08,acompressor=threshold=-20dB:ratio=3,volume=1.2" },
  "flou": { "voix": "fr-FR-HenriNeural", "debit": "-4%", "hauteur": "+4Hz", "effet": "highpass=f=90,aecho=0.9:0.5:40|70:0.14|0.08,acompressor=threshold=-20dB:ratio=3,volume=1.2" },
  "nadia": { "voix": "fr-CH-ArianeNeural", "debit": "+3%", "hauteur": "+0Hz", "effet": "highpass=f=80,acompressor=threshold=-20dB:ratio=3,volume=1.2" }

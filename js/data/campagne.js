@@ -11,7 +11,7 @@
   const duel = (id, acte, ch, titre, but, decor, intro, outro, prix, plus) => ({ id, acte, ch: [].concat(ch), type: 'duel', titre, but, decor, intro, outro, prix, n: 7, ...plus });
   const ROUTE = { adt: 'algebre' };
   const labo = (kind, exo, acte, titre, but, decor, intro, outro, prix, besoin) => ({ id: kind + '-' + exo, acte, type: 'atelier', route: '#' + (ROUTE[kind] || kind) + '--' + exo, titre, but, decor, intro, outro, prix, besoin: besoin || 0.7,
-    objectif: 'au moins 70 % des vérifications réussies.', score: (s) => (s[kind][exo] || {}).best || 0 });
+    objectif: 'au moins 70 % des vérifications réussies.', score: (s) => (s[kind][exo] || {}).best || 0, plafond: (s) => ((s.camp.corriges || {})[kind + '-' + exo] ? 2 : 3) });
   const ecrit = (ch, acte, titre, but, decor, intro, outro, prix) => ({ id: 'ecrit-' + ch, acte, type: 'atelier', route: '#fiches--' + ch, titre, but, decor, intro, outro, prix, besoin: 0.5,
     objectif: 'la moitié des réponses de ce chapitre rédigées, avec 75 % des points présents.', score: (s) => { const l = SR.data.fiches.filter((f) => f.ch === ch); return l.filter((f) => ((s.fiches[f.id] || {}).box || 0) >= 1).length / l.length; } });
   const boss = (id, acte, ch, titre, but, intro, outro, prix) => duel(id, acte, ch, titre, but, 'tribunal', intro, outro, prix, { chrono: true, n: 14 });
@@ -169,7 +169,7 @@
         [['flou', "Dernière chance, pour vous comme pour moi. Licences, tests, recette, tickets, dette. Tout, et vite."], ['nadia', "Vous n'avez plus besoin de moi. Allez-y."]],
         [['flou', "Je… Je demande une suspension. Pour réfléchir. Pour la première fois de ma carrière, je n'ai rien d'ambigu à dire."], ['ferrand', "Refusée, Maître. Le tribunal a compris."]],
         ['Ordonnance C', "Audience C gagnée : **licences, tests, dette**."]),
-      { id: 'jugement', acte: 'C', type: 'lien', route: '#examen', titre: 'Le jugement', but: 'Un sujet complet de deux heures', decor: 'vallee', besoin: 0.5, objectif: 'au moins 15 sur 30 à un sujet complet.',
+      { id: 'jugement', acte: 'C', type: 'lien', route: '#examen', seuils: [0.66, 0.83], gain: 250, titre: 'Le jugement', but: 'Un sujet complet de deux heures', decor: 'vallee', besoin: 0.5, objectif: 'au moins 15 sur 30 à un sujet complet.',
         score: (s) => Math.max(0, ...Object.values(s.exams).flat().map((e) => e.score / 30)), consigne: "Trente points, deux heures, aucun document. Choisis un sujet, rends ta copie, puis reviens ici.", bouton: 'Choisir un sujet',
         intro: [['ferrand', "Il est temps de conclure. Trente passagers, trente points. Vous rédigez le rapport final en deux heures, sans aucun document."], ['nadia', "La cabine est à un pylône de la gare. Ramenez-les."]],
         outro: [['ferrand', "Le tribunal déclare l'éditeur Nébulo responsable. Votre rapport servira de modèle. L'affaire est jugée."], ['nadia', "La cabine est en bas. Tout le monde est sorti. Même le tigre."], ['flou', "Je songe à changer de nom. Maître Précis, peut-être."]],

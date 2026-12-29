@@ -73,11 +73,14 @@
     SR.store.update((s) => { s.fiches[f.id] = { box, due: Date.now() + DELAY[box] * DAY }; });
   }
 
+  const MOTS_MIN = 12;
   function askCard(mount, f, next) {
     const ed = SR.ui.editor('Ta réponse', '', null, { prose: true, rows: 6, placeholder: 'Des phrases complètes, comme sur la copie' });
     const after = h('div', { class: 'stack', 'aria-live': 'polite' });
     const chapter = SR.data.cours.find((c) => c.id === f.ch);
+    const enMission = !!mount.closest('.greffe') || root.location.hash.startsWith('#campagne');
     const show = h('button', { type: 'button', class: 'btn primary', onclick: () => {
+      if (enMission && ed.value.trim().split(/\s+/).length < MOTS_MIN) { after.replaceChildren(SR.ui.note('info', 'Écris d\'abord', 'Au moins ' + MOTS_MIN + ' mots : c\'est en rédigeant que tu verras ce qui te manque.')); return; }
       show.disabled = true;
       let ratio = 0;
       after.replaceChildren(SR.ui.note('copy', 'Réponse modèle', f.model), SR.ui.rubric(f.pts, (r) => { ratio = r; }),

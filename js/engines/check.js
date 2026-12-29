@@ -14,6 +14,7 @@
   'use strict';
   const SR = (root.SRASA = root.SRASA || {});
   const E = SR.engines;
+  const PARTIEL = 0.6;
   const ratio = (items) => (items.length ? items.filter((i) => i.ok).length / items.length : 0);
   const at = (e) => (e.line ? 'Ligne ' + e.line + ' : ' : '') + e.msg;
 
@@ -31,9 +32,11 @@
     const alive = good.some((i) => i.ok);
     const items = [...good, ...exo.ko.map((s) => {
       const refused = !E.abnf.match(g, s.t).ok;
-      return { label: 'Refuser : ' + s.name, text: s.t, ok: refused && alive, detail: refused ? 'Compte dès qu\'un exemple valide est accepté.' : 'Ta grammaire accepte ce texte alors qu\'il est faux.' };
+      return { label: 'Refuser : ' + s.name, text: s.t, ok: refused && alive, detail: refused && alive ? '' : refused ? 'Comptera dès qu\'un exemple valide sera accepté.' : 'Ta grammaire accepte ce texte alors qu\'il est faux.' };
     })];
-    return { score: ratio(items), errors: [], warnings, items };
+    /* Refuser est facile : tant qu'un texte valide est rejeté, l'exercice n'est pas réussi. */
+    const score = good.every((i) => i.ok) ? ratio(items) : Math.min(PARTIEL, ratio(items));
+    return { score, errors: [], warnings, items };
   }
 
   function where(r) {
@@ -85,7 +88,7 @@
     if (good.error) return { score: 0, errors: [good.error], items: [], specs: [] };
     const active = good.specs.filter((s) => s.status !== 'pending');
     const items = [
-      { label: 'Au moins un test actif, avec une assertion', ok: active.length > 0 && active.every((s) => s.asserts > 0), detail: 'Un it() sans expect() ne prouve rien.' },
+      { label: 'Au moins un test actif, avec une assertion', ok: active.length > 0 && active.every((s) => s.asserts > 0), detail: active.some((s) => !s.asserts && s.message) ? active.filter((s) => !s.asserts && s.message).map((s) => s.name + ' → ' + s.message).join('\n') : 'Un it() sans expect() ne prouve rien.' },
       { label: 'Tous les tests passent sur la bonne version', ok: active.length > 0 && active.every((s) => s.status === 'ok'), detail: active.filter((s) => s.status === 'fail').map((s) => s.name + ' → ' + s.message).join('\n') },
     ];
     const sane = items.every((i) => i.ok);

@@ -71,10 +71,13 @@
     const show = h('button', { type: 'button', class: 'btn', 'aria-expanded': 'false', onclick: () => {
       const open = !answer.childNodes.length;
       answer.replaceChildren(...(open ? [h('h2', null, 'Corrigé'), ...[a.solution(exo)].flat(), SR.ui.list(exo.notes)] : []));
+      if (open && !((SR.store.state[a.kind][exo.id] || {}).best >= 1)) corrige(true);
       show.textContent = open ? 'Cacher le corrigé' : 'Voir le corrigé';
       show.setAttribute('aria-expanded', String(open));
     } }, 'Voir le corrigé');
-    const again = h('button', { type: 'button', class: 'btn quiet', onclick: () => { fields.reset(); out.replaceChildren(); } }, 'Recommencer');
+    /* La campagne plafonne à deux étoiles un exercice réussi corrigé ouvert ; recommencer efface la trace. */
+    const corrige = (vu) => SR.store.update((s) => { s.camp = { ...s.camp, corriges: { ...(s.camp.corriges || {}), [a.kind + '-' + exo.id]: vu } }; });
+    const again = h('button', { type: 'button', class: 'btn quiet', onclick: () => { fields.reset(); corrige(false); out.replaceChildren(); } }, 'Recommencer');
     const next = list[list.indexOf(exo) + 1];
 
     append(view, [
