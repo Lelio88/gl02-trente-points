@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GL02, trente points</title>
+<meta name="description" content="Révisions du final de GL02 : grammaires ABNF, spécifications algébriques, JavaScript, tests Jasmine et sujets corrigés.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23112a46'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='18' font-weight='700' fill='white' text-anchor='middle'%3E30%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<a class="skip" href="#vue" onclick="document.getElementById('vue').focus();return false">Aller au contenu</a>
+<header class="bar">
+  <a class="brand" href="#accueil"><b>30</b><span>GL02</span></a>
+  <nav class="nav" aria-label="Rubriques">
+    <a href="#cours">Cours</a>
+    <a href="#fiches">À rédiger</a>
+    <a href="#abnf">ABNF</a>
+    <a href="#algebre">Algébrique</a>
+    <a href="#lire">Lire</a>
+    <a href="#code">Coder</a>
+    <a href="#spec">Tester</a>
+    <a href="#examen">Sujets</a>
+  </nav>
+  <button type="button" class="linkish" id="theme">Mode nuit</button>
+</header>
+<main id="vue" tabindex="-1"><noscript>Ce site a besoin de JavaScript.</noscript></main>
+<script src="js/engines/abnf.js"></script>
+<script src="js/engines/adt.js"></script>
+<script src="js/engines/run.js"></script>
+<script src="js/engines/check.js"></script>
+<script src="js/data/abnf-exos.js"></script>
+<script src="js/data/adt-exos.js"></script>
+<script src="js/data/code-exos.js"></script>
+<script src="js/data/spec-exos.js"></script>
+<script src="js/data/cours-a.js"></script>
+<script src="js/data/cours-b.js"></script>
+<script src="js/data/cours-c.js"></script>
+<script src="js/data/fiches.js"></script>
+<script src="js/data/examens.js"></script>
+<script src="js/core/util.js"></script>
+<script src="js/core/store.js"></script>
+<script src="js/core/ui.js"></script>
+<script src="js/core/atelier.js"></script>
+<script src="js/modes/accueil.js"></script>
+<script src="js/modes/cours.js"></script>
+<script src="js/modes/ateliers.js"></script>
+<script src="js/modes/examen.js"></script>
+<script src="js/core/app.js"></script>
+</body>
+</html>
