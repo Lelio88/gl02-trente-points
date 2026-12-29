@@ -16,6 +16,8 @@
   const su = () => S.state.camp.q || {};
   const PIQUES = ["Maître Flou : « Objection ! Par principe. »", "Maître Flou : « Tout dépend de ce qu'on entend par là. »", "Maître Flou : « Le tribunal appréciera votre hésitation. »", "Maître Flou : « Plus ou moins, dirons-nous ? »", "Maître Flou : « Mon client a un avis nuancé sur ce point. »", "Maître Flou : « C'est une question d'interprétation. »"];
   let tour = -1;
+  const { h } = SR.util;
+  const elan = (m) => SR.partie.elan(SR.campagne.missions, m, S.state.camp.choix, 'credit');
   function apprendre(q, verdict) {
     S.update((s) => {
       s.camp = { ...s.camp, q: { ...(s.camp.q || {}), [q.id]: verdict === 'juste' } };
@@ -27,8 +29,10 @@
   SR.monde = {
     questions, apprendre,
     connue: (q) => (q.id in su() ? (su()[q.id] ? 2 : 0) : 1),
-    fiche: (ch) => { S.update((s) => { s.read[ch] = true; }); return SR.util.h('article', { class: 'dossier sheet part-' + chap(ch).part }, SR.ui.blocks(chap(ch).blocks, chap(ch).part === 'A' ? 'spec' : 'js')); },
-    depart: (m) => ({ credit: m.chrono ? 5 : 4 }),
+    fiche: (ch) => { S.update((s) => { s.read[ch] = true; }); return h('article', { class: 'dossier sheet part-' + chap(ch).part }, SR.ui.blocks(chap(ch).blocks, chap(ch).part === 'A' ? 'spec' : 'js')); },
+    depart: (m) => ({ credit: (m.chrono ? 5 : 4) + elan(m) }),
+    effet: (fx) => h('p', { class: 'effets' }, h('span', { class: 'effet' }, fx.credit ? 'Crédit au départ : ' + (fx.credit > 0 ? '+1' : '−1') : 'Ni avantage ni pénalité')),
+    prepa: (m) => { const n = elan(m); return n ? 'Tes réponses te suivent : la juge ' + (n > 0 ? "t'accorde " : 'te retire ') + Math.abs(n) + (Math.abs(n) > 1 ? ' points' : ' point') + ' de crédit au départ.' : null; },
     jauges: { credit: ['Crédit auprès de la juge', 'La juge fronce les sourcils : crédit −N.', "Trois justes d'affilée : la juge te rend un point de crédit."] },
     allie: 'nadia',
     timbre: { onde: 'triangle', ton: 1, coup: 'tampon' },

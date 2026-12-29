@@ -6,7 +6,7 @@ Site de révision du final de GL02 (génie logiciel). Il reprend la forme de l'�
 
 À s'entraîner sur ce qui tombe vraiment, avec une correction immédiate :
 
-- **Campagne** : « Le dossier Trente », 34 missions scénarisées et doublées. Une expertise judiciaire où chaque épreuve est une question de cours, une lecture de code ou un vrai exercice.
+- **Campagne** : « Le dossier Trente », 34 missions scénarisées et doublées. Une expertise judiciaire où chaque épreuve est une question de cours, une lecture de code, un défi ou un vrai exercice, et où certaines réponses te suivent jusqu'au contre-interrogatoire.
 - **Grammaires ABNF** : ta grammaire est essayée sur des fichiers à accepter et à refuser.
 - **Spécifications algébriques** : tes axiomes sont exécutés, et tu peux dérouler un terme pas à pas.
 - **JavaScript** : lecture de code, puis fonctions à écrire, exécutées dans la page.
@@ -50,5 +50,7 @@ node tools/gen-voix.mjs
 ```
 
 Un mot mal prononcé se corrige dans `_lexique` (`tools/voix.json`) : la graphie part à la synthèse, le texte affiché ne change pas.
+
+Les défis (ligne fautive, étapes à remettre dans l'ordre, tri, matrice) sont dans `js/data/defis.js`, deux par chapitre ; leurs règles sont décrites en tête de `js/engines/defis.js`.
 
 Pour ajouter un exercice, complète le fichier voulu dans `js/data` : son format est décrit en tête. Un exercice dont le corrigé ne passe pas fait échouer les tests.

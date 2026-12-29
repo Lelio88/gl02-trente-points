@@ -3,7 +3,9 @@
  *
  * Une cabine de téléphérique et ses trente passagers sont restés suspendus six heures. L'élève
  * expertise le logiciel ; chaque mission fait descendre la cabine d'un pylône.
- * Réplique : ['qui', 'texte']. Après une modification : `node tools/gen-voix.mjs`.
+ * Réplique : ['qui', 'texte'] ; décision : { question, options }, où `fx` change le crédit auprès de la
+ * juge pour l'épreuve et le contre-interrogatoire qui en hérite ; rappel d'une décision :
+ * { selon: mission, dit: [une réplique par option] }. Après une modification : `node tools/gen-voix.mjs`.
  */
 (function (root) {
   'use strict';
@@ -14,7 +16,9 @@
     objectif: 'au moins 70 % des vérifications réussies.', score: (s) => (s[kind][exo] || {}).best || 0, plafond: (s) => ((s.camp.corriges || {})[kind + '-' + exo] ? 2 : 3) });
   const ecrit = (ch, acte, titre, but, decor, intro, outro, prix) => ({ id: 'ecrit-' + ch, acte, type: 'atelier', route: '#fiches--' + ch, titre, but, decor, intro, outro, prix, besoin: 0.5,
     objectif: 'la moitié des réponses de ce chapitre rédigées, avec 75 % des points présents.', score: (s) => { const l = SR.data.fiches.filter((f) => f.ch === ch); return l.filter((f) => ((s.fiches[f.id] || {}).box || 0) >= 1).length / l.length; } });
-  const boss = (id, acte, ch, titre, but, intro, outro, prix) => duel(id, acte, ch, titre, but, 'tribunal', intro, outro, prix, { chrono: true, n: 14 });
+  const boss = (id, acte, ch, titre, but, intro, outro, prix, herite) => duel(id, acte, ch, titre, but, 'tribunal', intro, outro, prix, { chrono: true, n: 14, herite });
+  /** Option : texte, crédit gagné ou perdu, qui répond, réponse. */
+  const o = (t, credit, qui, r) => ({ t, fx: { credit }, r: [qui, r] });
 
   SR.campagne = {
     titre: 'Le dossier Trente',
@@ -40,7 +44,11 @@
         [['nadia', "Voilà. Pas de cycle, pas d'étapes, juste des dates. Personne n'a vérifié qu'on construisait le bon logiciel."], ['ferrand', "C'est noté au dossier. La cabine peut descendre d'un pylône."]],
         ['Le calendrier du projet', "**Vérifier** : construit-on bien le logiciel ? **Valider** : construit-on le bon logiciel ?"]),
       duel('exigences', 'A', 'exigences', 'Le cahier des charges', 'Exigences et cahier des charges', 'bureau',
-        [['flou', "Le cahier des charges disait : « le système devra être rapide et fiable ». Il l'est. Prouvez le contraire."], ['ferrand', "Justement. Une exigence qu'on ne peut pas vérifier vaut-elle quelque chose ? Éclairez le tribunal."]],
+        [['flou', "Le cahier des charges disait : « le système devra être rapide et fiable ». Il l'est. Prouvez le contraire."], ['ferrand', "Justement. Une exigence qu'on ne peut pas vérifier vaut-elle quelque chose ? Éclairez le tribunal."],
+          { question: 'La juge te regarde. Que réponds-tu sur « rapide et fiable » ?', options: [
+            o("« Rapide », c'est subjectif : je n'ai rien à en dire", -1, 'flou', "Merci. Il est donc établi que mon client n'a rien à se reprocher."),
+            o('Rien ne se mesure dans cette phrase : elle n\'engageait à rien', 1, 'ferrand', "Nébulo s'est donc engagé sur du vide, et le client l'a accepté. Poursuivez."),
+            o("J'ai chronométré la cabine : elle est lente", 0, 'flou', "Lente, par rapport à quoi ? Il n'y a aucun chiffre dans le contrat. Vous voyez bien.")] }],
         [['ferrand', "Fonctionnel : ce que le système fait. Non fonctionnel : avec quelle qualité. Et chacune doit pouvoir se mesurer. Très clair."]],
         ['Le cahier des charges annoté', "« Rapide » ne se teste pas. « La cabine s'arrête en moins de **8 secondes** » se teste."]),
       ecrit('exigences', 'A', 'Première déposition', 'Rédiger sur les exigences', 'bureau',
@@ -88,12 +96,17 @@
         [['nadia', "Un axiome qui s'appelle lui-même sur une structure plus petite. C'est ça, toute l'astuce."]],
         ['La nacelle', "Récursion : l'axiome sur la structure pleine renvoie à la **même opération** sur la structure **plus petite**."]),
       boss('boss-a', 'A', ['processus', 'exigences', 'expressivite', 'langages', 'abnf', 'algebre'], "Contre-interrogatoire A", "Toute l'audience A, chronométrée",
-        [['flou', "Mesdames et messieurs, voyons ce que vaut cette expertise. Je pose les questions, vous répondez, et l'horloge tourne."], ['ferrand', "Le tribunal vous écoute. Votre crédit est votre seule arme : ne le perdez pas."]],
+        [['flou', "Mesdames et messieurs, voyons ce que vaut cette expertise. Je pose les questions, vous répondez, et l'horloge tourne."], ['ferrand', "Le tribunal vous écoute. Votre crédit est votre seule arme : ne le perdez pas."],
+          { selon: 'exigences', dit: [['flou', "Sur le mot « rapide », cette expertise n'avait rien à dire. Voyons si elle a retrouvé la parole."], ['ferrand', "J'ai relu votre première réponse : une exigence sans mesure n'engage personne. Continuez comme cela."], ['flou', "On nous a chronométré une cabine, sans aucune valeur de référence. Je m'en souviens. Le tribunal aussi."]] }],
         [['ferrand', "Le tribunal retient que Nébulo n'a jamais su dire ce que son logiciel devait faire. L'audience A est close."], ['flou', "Il reste le code, madame la juge. Et personne n'aime lire du code."]],
-        ['Ordonnance A', "Audience A gagnée : **exigences, grammaires, axiomes**."]),
+        ['Ordonnance A', "Audience A gagnée : **exigences, grammaires, axiomes**."], 'exigences'),
 
       duel('git', 'B', 'git', "L'historique", 'Gestion de configuration et git', 'ecran',
-        [['nadia', "Tout est dans le dépôt. Chaque changement, chaque auteur, chaque heure. Si l'on sait lire l'historique."], ['flou', "Mon client a… nettoyé l'historique. Par souci d'élégance."]],
+        [['nadia', "Tout est dans le dépôt. Chaque changement, chaque auteur, chaque heure. Si l'on sait lire l'historique."], ['flou', "Mon client a… nettoyé l'historique. Par souci d'élégance."],
+          { question: 'Le dépôt de Nébulo est une pièce à conviction. Comment travailles-tu dessus ?', options: [
+            o('Je le clone, et je ne touche qu\'à ma copie', 1, 'ferrand', "L'original reste intact, et vous avez tout l'historique. C'est ainsi qu'on respecte un scellé."),
+            o('Je corrige directement dans leur dépôt', -1, 'flou', "On modifie les preuves ! Je demande que ce soit noté."),
+            o('Je demande une archive du code à Nébulo', 0, 'nadia', "Une archive, c'est la dernière image d'un film. Vous n'avez plus l'histoire.")] }],
         [['nadia', "Un commit la veille de l'accident, un vendredi soir, avec pour message « ça devrait aller »."]],
         ['Le commit du vendredi', "`git pull` = `git fetch` puis `git merge`. Il modifie ta copie **locale**, jamais le dépôt distant."]),
       duel('modules', 'B', 'modules', 'Les boîtes fermées', 'Modules Node.js', 'ecran',
@@ -125,12 +138,17 @@
         [['nadia', "Une bibliothèque, vous l'appelez. Un framework vous appelle. Nébulo avait confondu les deux."]],
         ["L'étiquette", "**Bibliothèque** : ton code l'appelle. **Framework** : il appelle ton code (inversion de contrôle)."]),
       boss('boss-b', 'B', ['git', 'modules', 'fonctions', 'reutilisation'], 'Contre-interrogatoire B', "Toute l'audience B, chronométrée",
-        [['flou', "Vous lisez du code, soit. Mais sous pression ? Avec trente personnes suspendues au-dessus du vide ?"], ['nadia', "Lisez ce qui est écrit, pas ce que vous croyez lire. C'est tout le secret."]],
+        [['flou', "Vous lisez du code, soit. Mais sous pression ? Avec trente personnes suspendues au-dessus du vide ?"], ['nadia', "Lisez ce qui est écrit, pas ce que vous croyez lire. C'est tout le secret."],
+          { selon: 'git', dit: [['ferrand', "Votre copie du dépôt est complète et l'original n'a pas bougé. Personne ne contestera la pièce."], ['flou', "Je rappelle au tribunal que quelqu'un a écrit dans le dépôt de mon client. Je ne citerai personne."], ['nadia', "Nous n'avons qu'une archive, sans historique. Il faudra tout lire dans le code."]] }],
         [['ferrand', "Le tribunal retient que le code était illisible, impur et mal découpé. L'audience B est close."]],
-        ['Ordonnance B', "Audience B gagnée : **git, modules, fonctions**."]),
+        ['Ordonnance B', "Audience B gagnée : **git, modules, fonctions**."], 'git'),
 
       duel('licences', 'C', 'licences', 'Les petits caractères', 'Licences libres', 'tribunal',
-        [['ferrand', "Cette bibliothèque de freinage avait une licence. Nébulo l'a modifiée, puis vendue. En avait-il le droit ?"], ['flou', "Elle était gratuite ! Gratuit veut dire libre, libre veut dire à moi."]],
+        [['ferrand', "Cette bibliothèque de freinage avait une licence. Nébulo l'a modifiée, puis vendue. En avait-il le droit ?"], ['flou', "Elle était gratuite ! Gratuit veut dire libre, libre veut dire à moi."],
+          { question: 'Que demandes-tu au tribunal pour cette bibliothèque ?', options: [
+            o('La retirer de toutes les cabines, dès ce soir', 0, 'nadia', "Et on freine avec quoi, demain matin ? Ce n'est pas la bibliothèque qui est en tort."),
+            o('Faire publier les modifications, sous la même licence', 1, 'ferrand', "C'est ce que la licence demande. Ni plus, ni moins."),
+            o("Rien : c'était gratuit", -1, 'flou', "Enfin quelqu'un de raisonnable ! Je n'ai pas d'autre question.")] }],
         [['ferrand', "Libre ne veut pas dire sans obligation. Maître, votre client publiera ses modifications."]],
         ['Le contrat', "**GPL** : le dérivé reste sous GPL. **LGPL** : seules les modifications de la bibliothèque le doivent. **MIT** : garder la mention, c'est tout."]),
       ecrit('licences', 'C', 'Deuxième déposition', 'Rédiger sur les licences', 'bureau',
@@ -154,7 +172,11 @@
         [['ferrand', "On a signé sur un document vide. La recette n'a jamais eu lieu."]],
         ['Le bon de recette', "La recette compare le livré aux **exigences** : on ne peut pas la faire sans cahier des charges vérifiable."]),
       duel('documentation', 'C', 'documentation', 'Le ticket 418', 'Documentation et tickets', 'ecran',
-        [['nadia', "J'ai signalé ce défaut trois mois avant. Le ticket 418. Quelqu'un l'a fermé avec un seul mot : « bizarre »."], ['flou', "Mon client est très attaché à la concision."]],
+        [['nadia', "J'ai signalé ce défaut trois mois avant. Le ticket 418. Quelqu'un l'a fermé avec un seul mot : « bizarre »."], ['flou', "Mon client est très attaché à la concision."],
+          { question: 'Le ticket 418 est toujours là, fermé. Qu\'en fais-tu ?', options: [
+            o('Le rouvrir, avec les étapes pour reproduire', 1, 'nadia', "Version, étapes, attendu, obtenu. Cette fois, personne ne pourra écrire « bizarre »."),
+            o('En ouvrir un nouveau : « Ça a replanté »', -1, 'flou', "« Ça a replanté. » Voilà une formule que nous saurons classer."),
+            o("Le verser au dossier, sans y toucher", 0, 'ferrand', "C'est une preuve, soit. Mais l'équipe suivante ne saura toujours pas reproduire le défaut.")] }],
         [['nadia', "Un bon ticket dit comment reproduire, ce qu'on attendait, ce qu'on a vu. Le mien disait tout ça."], ['ferrand', "Et il a été ignoré. C'est la pièce maîtresse."]],
         ['Le ticket 418', "Un ticket utile : **étapes pour reproduire, résultat attendu, résultat obtenu, version**."]),
       duel('dette', 'C', 'dette', "L'addition", 'Maintenance et dette technique', 'montagne',
@@ -166,9 +188,10 @@
         [['ferrand', "C'est clair, c'est illustré, c'est utile. Je n'aurai rien à y changer."]],
         ['Conclusions écrites', "Trois moyens, **chacun relié** au problème qu'il traite : c'est ce lien qui rapporte les points."]),
       boss('boss-c', 'C', ['licences', 'tests', 'recette', 'documentation', 'dette'], 'Contre-interrogatoire C', "Toute l'audience C, chronométrée",
-        [['flou', "Dernière chance, pour vous comme pour moi. Licences, tests, recette, tickets, dette. Tout, et vite."], ['nadia', "Vous n'avez plus besoin de moi. Allez-y."]],
+        [['flou', "Dernière chance, pour vous comme pour moi. Licences, tests, recette, tickets, dette. Tout, et vite."], ['nadia', "Vous n'avez plus besoin de moi. Allez-y."],
+          { selon: 'documentation', dit: [['ferrand', "Le ticket 418 est rouvert, et le défaut a été reproduit ce matin, devant témoins. Je vous écoute."], ['flou', "J'ai ici un ticket intitulé « Ça a replanté ». De votre main, si je ne m'abuse."], null] }],
         [['flou', "Je… Je demande une suspension. Pour réfléchir. Pour la première fois de ma carrière, je n'ai rien d'ambigu à dire."], ['ferrand', "Refusée, Maître. Le tribunal a compris."]],
-        ['Ordonnance C', "Audience C gagnée : **licences, tests, dette**."]),
+        ['Ordonnance C', "Audience C gagnée : **licences, tests, dette**."], 'documentation'),
       { id: 'jugement', acte: 'C', type: 'lien', route: '#examen', seuils: [0.66, 0.83], gain: 250, titre: 'Le jugement', but: 'Un sujet complet de deux heures', decor: 'vallee', besoin: 0.5, objectif: 'au moins 15 sur 30 à un sujet complet.',
         score: (s) => Math.max(0, ...Object.values(s.exams).flat().map((e) => e.score / 30)), consigne: "Trente points, deux heures, aucun document. Choisis un sujet, rends ta copie, puis reviens ici.", bouton: 'Choisir un sujet',
         intro: [['ferrand', "Il est temps de conclure. Trente passagers, trente points. Vous rédigez le rapport final en deux heures, sans aucun document."], ['nadia', "La cabine est à un pylône de la gare. Ramenez-les."]],
