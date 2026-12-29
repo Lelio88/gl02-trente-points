@@ -14,7 +14,7 @@
   'use strict';
   const SR = (root.SRASA = root.SRASA || {});
   const KEY = 'gl02-trente-points';
-  const defaults = () => ({ version: 1, read: {}, quiz: {}, fiches: {}, lire: {}, abnf: {}, adt: {}, code: {}, spec: {}, exams: {}, draft: null, theme: null });
+  const defaults = () => ({ version: 1, camp: {}, read: {}, quiz: {}, fiches: {}, lire: {}, abnf: {}, adt: {}, code: {}, spec: {}, exams: {}, draft: null, theme: null });
   const isObject = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
 
   function load() {

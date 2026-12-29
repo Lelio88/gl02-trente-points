@@ -56,7 +56,7 @@
       SR.store.reset();
       SR.app.route();
     } }, 'Effacer ma progression');
-    append(view, [
+    append(view, [SR.jeu.banniere(),
       h('header', { class: 'cover' },
         h('div', null, h('h1', null, 'GL02, le final sur trente points'),
           h('p', { class: 'lead' }, 'Mardi 12 janvier 2027, de 8 h à 10 h, sans document. ' + (days > 1 ? 'Dans ' + days + ' jours.' : days === 1 ? 'C\'est demain.' : days === 0 ? 'C\'est aujourd\'hui.' : 'L\'épreuve est passée.')),

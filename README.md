@@ -6,6 +6,7 @@ Site de révision du final de GL02 (génie logiciel). Il reprend la forme de l'�
 
 À s'entraîner sur ce qui tombe vraiment, avec une correction immédiate :
 
+- **Campagne** : « Le dossier Trente », 34 missions scénarisées et doublées. Une expertise judiciaire où chaque épreuve est une question de cours, une lecture de code ou un vrai exercice.
 - **Grammaires ABNF** : ta grammaire est essayée sur des fichiers à accepter et à refuser.
 - **Spécifications algébriques** : tes axiomes sont exécutés, et tu peux dérouler un terme pas à pas.
 - **JavaScript** : lecture de code, puis fonctions à écrire, exécutées dans la page.
@@ -35,10 +36,17 @@ Les tests rejouent tous les corrigés avec les moteurs du site.
 
 | Dossier | Contenu |
 | --- | --- |
-| `js/engines` | Analyseur ABNF, réécriture d'axiomes, exécution de code, correcteur |
-| `js/data` | Cours, exercices, questions, sujets |
+| `js/engines` | Règles du jeu, analyseur ABNF, réécriture d'axiomes, exécution de code, correcteur |
+| `js/data` | Campagne, cours, exercices, questions, sujets |
 | `js/core` | Outils, progression, composants, routeur |
 | `js/modes` | Les pages |
 | `tests` | Tests des moteurs et des contenus |
+| `audio`, `tools` | Doublage de la campagne et son générateur |
+
+Les répliques sont doublées. Après avoir modifié l'histoire (`js/data/campagne.js`), relancer le doublage : il ne refait que les répliques changées. Il faut `edge-tts` (`pip install edge-tts`, le texte des répliques est envoyé au service vocal de Microsoft) et `ffmpeg`.
+
+```bash
+node tools/gen-voix.mjs
+```
 
 Pour ajouter un exercice, complète le fichier voulu dans `js/data` : son format est décrit en tête. Un exercice dont le corrigé ne passe pas fait échouer les tests.

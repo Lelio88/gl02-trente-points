@@ -1,0 +1,39 @@
+/* monde.css — « Le dossier Trente » : la carte est la ligne du téléphérique, la cabine marque la mission. */
+:root {
+  --j-titre: var(--display); --j-texte: var(--body); --j-rond: 3px; --j-rond-grand: 4px; --j-barre: 3.6rem;
+  --j-fond: var(--desk); --j-carte: var(--sheet); --j-creux: var(--sunk); --j-ligne: var(--line); --j-encre: var(--ink); --j-encre-2: var(--ink-2);
+  --j-accent: #b3261e; --j-accent-txt: #fff; --j-vif: #f2b84b; --j-focus: var(--part-a); --j-etoile: #8a5a00; --j-mal: #ff7a6b;
+  --j-hud: #112a46; --j-hud-txt: #fff; --j-ok: var(--ok-bg); --j-ko: var(--ko-bg);
+}
+[data-theme="nuit"] { --j-accent: #ff9d92; --j-accent-txt: #0d1721; --j-etoile: #f2b84b; --j-hud: #050b12; }
+.jauge { --c-jauge: #f2b84b; }
+:is(.affiche, .banniere) h1, :is(.affiche, .banniere) h2 { letter-spacing: 0; }
+.affiche h1 { font-size: clamp(3rem, 1.6rem + 6vw, 6rem); }
+.enonce { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.25; }
+.sc-dit { font-size: 1.125rem; }
+.et-nom strong { font-size: 1.3rem; }
+.dossier { display: grid; gap: 18px; padding: clamp(16px, 3vw, 32px); }
+.chemin { --amp: min(30rem, 52%); }
+.sentier .t1 { stroke: var(--j-encre); stroke-width: 5; }
+.sentier .t2 { stroke: var(--j-fond); stroke-width: 1.5; stroke-dasharray: 7 7; }
+.et-point { border-radius: 5px; }
+.e-ouverte .pion { display: block; }
+.pion { width: 3.6rem; left: calc(var(--amp) * var(--x) / 100 - 0.05rem); top: calc(50% - 1.5rem); pointer-events: none; color: var(--j-encre); }
+.e-ouverte .et-point { color: transparent; background: transparent; border-color: transparent; box-shadow: none; }
+.t-boss.e-ouverte .et-point::after { content: none; }
+.et-nom { margin-left: 0.2rem; }
+@media (max-width: 34rem) { .pion { width: 3.1rem; } }
+@media (prefers-reduced-motion: no-preference) {
+  .cabine { transform-origin: 700px 340px; animation: balance 5s ease-in-out infinite alternate; }
+  .neige { animation: neige 9s linear infinite; }
+  .fleau { transform-origin: 600px 120px; animation: balance 6s ease-in-out infinite alternate; }
+  .maillet { transform-origin: 858px 394px; animation: maillet 4.5s infinite; }
+  .lampe { animation: lampe 5s ease-in-out infinite; }
+  .cod { animation: cod 7s infinite; animation-delay: var(--d); }
+  .pion svg { transform-origin: 50% 0; animation: balance 2.6s ease-in-out infinite alternate; }
+  @keyframes balance { from { transform: rotate(-2.4deg); } to { transform: rotate(2.4deg); } }
+  @keyframes neige { from { transform: translate(0, -60px); } to { transform: translate(-40px, 60px); } }
+  @keyframes maillet { 0%, 82%, 100% { transform: none; } 88% { transform: rotate(24deg); } 93% { transform: rotate(-3deg); } }
+  @keyframes lampe { 50% { opacity: 0.28; } }
+  @keyframes cod { 0% { opacity: 0; } 6%, 100% { opacity: 1; } }
+}
